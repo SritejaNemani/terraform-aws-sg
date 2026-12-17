@@ -12,7 +12,7 @@ resource "aws_security_group" "main" {
 
   tags = merge(
         var.sg_tags,
-        locals.common_tags,
+        locals.common_tags,  # we put these user tags first as we have to overwrite with standard name like below if given wrong
         {
             Name = "${var.project}-${var.environment}-${var.sg_name}"
         }
